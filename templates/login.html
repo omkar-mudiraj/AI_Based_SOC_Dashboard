@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set title = "SOC Login" %}
+
+{% block content %}
+<section class="login-layout">
+    <div class="hero-panel">
+        <p class="eyebrow">Security Operations</p>
+        <h1>AI SOC Log Analysis</h1>
+        <p class="lede">Review log signals, score suspicious activity, and route events into clear incident categories.</p>
+        <a class="primary-action" href="{{ url_for('dashboard') }}">Enter Console</a>
+    </div>
+
+    <aside class="status-panel" aria-label="System status">
+        <div class="status-row">
+            <span>Model</span>
+            <strong>Online</strong>
+        </div>
+        <div class="status-row">
+            <span>Dataset</span>
+            <strong>SOC Logs</strong>
+        </div>
+        <div class="status-row">
+            <span>Pipeline</span>
+            <strong>Ready</strong>
+        </div>
+    </aside>
+</section>
+{% endblock %}

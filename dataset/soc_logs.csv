@@ -1,0 +1,16 @@
+failed_attempts,port,traffic,incident
+0,80,5,P5 Very Low
+1,443,10,P5 Very Low
+2,8080,15,P5 Very Low
+5,80,25,P4 Low
+8,443,30,P4 Low
+12,8080,35,P4 Low
+20,22,45,P3 Medium
+25,3389,50,P3 Medium
+30,8080,60,P3 Medium
+45,22,75,P2 High
+55,3389,80,P2 High
+60,445,85,P2 High
+80,3306,95,P1 Critical
+90,5432,98,P1 Critical
+100,22,99,P1 Critical

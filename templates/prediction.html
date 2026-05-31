@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% set title = "Incident Prediction" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">INC Priority Classification</p>
+        <h1>Priority Prediction</h1>
+    </div>
+    <a class="secondary-action" href="{{ url_for('dashboard') }}">Dashboard</a>
+</section>
+
+<section class="prediction-layout">
+    <article class="panel form-panel">
+        <div class="panel-header">
+            <h2>Log Signal Input</h2>
+            <span class="pill">P1 to P5</span>
+        </div>
+        <form method="post" class="prediction-form">
+            <label>
+                <span>Failed Attempts</span>
+                <input name="failed" type="number" min="0" required placeholder="55" value="{{ request.form.get('failed', '') }}">
+            </label>
+            <label>
+                <span>Port</span>
+                <input name="port" type="number" min="0" required placeholder="3389" value="{{ request.form.get('port', '') }}">
+            </label>
+            <label>
+                <span>Traffic</span>
+                <input name="traffic" type="number" min="0" required placeholder="80" value="{{ request.form.get('traffic', '') }}">
+            </label>
+            <button class="primary-action full" type="submit">Check Priority</button>
+        </form>
+    </article>
+
+    <aside class="panel result-panel">
+        <div class="panel-header">
+            <h2>Prediction Result</h2>
+            <span class="pill">Live output</span>
+        </div>
+        {% if result %}
+            {% set result_class = "info" %}
+            {% if result == "P1 Critical" %}
+                {% set result_class = "critical" %}
+            {% elif result == "P2 High" %}
+                {% set result_class = "high" %}
+            {% elif result == "P3 Medium" %}
+                {% set result_class = "medium" %}
+            {% elif result == "P4 Low" %}
+                {% set result_class = "low" %}
+            {% elif result == "P5 Very Low" %}
+                {% set result_class = "very-low" %}
+            {% endif %}
+            <div class="result-box {{ result_class }}">
+                <span>INC Priority</span>
+                <strong>{{ result }}</strong>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <span>Waiting for input</span>
+                <strong>Submit log values</strong>
+            </div>
+        {% endif %}
+        <div class="sample-stack">
+            <p class="sample-title">Try a sample</p>
+            <div class="sample-chip">100 / 22 / 99 -> P1 Critical</div>
+            <div class="sample-chip">55 / 3389 / 80 -> P2 High</div>
+            <div class="sample-chip">25 / 3389 / 50 -> P3 Medium</div>
+            <div class="sample-chip">12 / 8080 / 35 -> P4 Low</div>
+            <div class="sample-chip">0 / 80 / 5 -> P5 Very Low</div>
+        </div>
+    </aside>
+</section>
+{% endblock %}

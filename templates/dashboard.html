@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% set title = "SOC Dashboard" %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Command Center</p>
+        <h1>SOC Dashboard</h1>
+    </div>
+    <a class="primary-action compact" href="{{ url_for('predict') }}">Run Prediction</a>
+</section>
+
+<section class="metric-grid" aria-label="SOC metrics">
+    <article class="metric-card">
+        <span>Events Reviewed</span>
+        <strong>1,284</strong>
+        <small>Last 24 hours</small>
+    </article>
+    <article class="metric-card warning">
+        <span>Suspicious Attempts</span>
+        <strong>50</strong>
+        <small>SSH-focused activity</small>
+    </article>
+    <article class="metric-card danger">
+        <span>P1 Signals</span>
+        <strong>3</strong>
+        <small>Critical incident priority</small>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="panel">
+        <div class="panel-header">
+            <h2>INC Priority Levels</h2>
+            <span class="pill">Model labels</span>
+        </div>
+        <div class="incident-list">
+            <div>
+                <span class="severity critical"></span>
+                <strong>P1 Critical</strong>
+                <small>Immediate response needed for severe suspicious activity.</small>
+            </div>
+            <div>
+                <span class="severity high"></span>
+                <strong>P2 High</strong>
+                <small>High-risk behavior that should be investigated quickly.</small>
+            </div>
+            <div>
+                <span class="severity medium"></span>
+                <strong>P3 Medium</strong>
+                <small>Suspicious pattern that needs triage and review.</small>
+            </div>
+            <div>
+                <span class="severity low"></span>
+                <strong>P4 Low</strong>
+                <small>Minor signal with limited risk indicators.</small>
+            </div>
+            <div>
+                <span class="severity very-low"></span>
+                <strong>P5 Very Low</strong>
+                <small>Routine or low-noise event with minimal concern.</small>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <h2>Quick Samples</h2>
+            <span class="pill">Training data</span>
+        </div>
+        <table class="sample-table">
+            <thead>
+                <tr>
+                    <th>Failed</th>
+                    <th>Port</th>
+                    <th>Traffic</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>80</td>
+                    <td>5</td>
+                    <td>P5 Very Low</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>8080</td>
+                    <td>35</td>
+                    <td>P4 Low</td>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td>3389</td>
+                    <td>50</td>
+                    <td>P3 Medium</td>
+                </tr>
+                <tr>
+                    <td>55</td>
+                    <td>3389</td>
+                    <td>80</td>
+                    <td>P2 High</td>
+                </tr>
+                <tr>
+                    <td>100</td>
+                    <td>22</td>
+                    <td>99</td>
+                    <td>P1 Critical</td>
+                </tr>
+            </tbody>
+        </table>
+    </article>
+</section>
+{% endblock %}
